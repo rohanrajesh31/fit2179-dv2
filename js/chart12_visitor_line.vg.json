@@ -1,0 +1,49 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 340,
+  "title": {
+    "text": "Annual Visitor Arrivals by Purpose, 1991 to 2025",
+    "subtitle": "Holiday visitors dominate but business travel has not recovered to pre-COVID levels. Click legend to highlight.",
+    "fontSize": 16, "subtitleFontSize": 12,
+    "subtitleColor": "#566573", "anchor": "start", "color": "#1A252F", "offset": 10
+  },
+  "data": { "url": "data/visitor_annual_long.csv" },
+  "params": [
+    { "name": "p", "select": { "type": "point", "fields": ["purpose"] }, "bind": "legend" }
+  ],
+  "mark": { "type": "line", "strokeWidth": 2, "interpolate": "monotone", "point": false },
+  "encoding": {
+    "x": {
+      "field": "year", "type": "ordinal",
+      "axis": {
+        "labelAngle": -40, "labelFontSize": 10, "title": null,
+        "grid": false, "labelColor": "#566573", "domainColor": "#D5D8DC", "tickColor": "#D5D8DC",
+        "values": [1991, 1995, 2000, 2005, 2010, 2015, 2019, 2022, 2025]
+      }
+    },
+    "y": {
+      "field": "visitors", "type": "quantitative",
+      "title": "Annual Visitor Arrivals",
+      "axis": {
+        "format": "~s", "labelFontSize": 11, "grid": true, "gridColor": "#EAECEE",
+        "titleFontSize": 12, "titlePadding": 10, "titleColor": "#566573", "labelColor": "#566573"
+      }
+    },
+    "color": {
+      "field": "purpose", "type": "nominal",
+      "scale": {
+        "domain": ["Holiday", "Visiting Friends", "Business", "Education"],
+        "range": ["#2E86C1", "#28B463", "#1B4F72", "#E67E22"]
+      },
+      "legend": { "title": "Purpose", "orient": "top-left", "labelFontSize": 12, "titleFontSize": 12, "labelColor": "#1A252F", "titleColor": "#1A252F" }
+    },
+    "opacity": { "condition": { "param": "p", "value": 1 }, "value": 0.1 },
+    "tooltip": [
+      { "field": "year",     "title": "Year" },
+      { "field": "purpose",  "title": "Purpose" },
+      { "field": "visitors", "title": "Visitors", "format": "," }
+    ]
+  },
+  "config": { "background": "transparent", "view": { "stroke": "transparent" } }
+}

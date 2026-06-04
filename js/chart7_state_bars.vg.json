@@ -1,0 +1,29 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 280,
+  "title": {
+    "text": "Who Arrived in 2022-23? Visa Groups as a Pie",
+    "subtitle": "Temporary migrants dominated the record surge year.",
+    "fontSize": 16, "subtitleFontSize": 12,
+    "subtitleColor": "#566573", "anchor": "start", "color": "#1A252F", "offset": 10
+  },
+  "data": { "url": "data/visa_pie_2223.csv" },
+  "mark": { "type": "arc", "outerRadius": 120, "stroke": "white", "strokeWidth": 2 },
+  "encoding": {
+    "theta": { "field": "arrivals", "type": "quantitative" },
+    "color": {
+      "field": "group", "type": "nominal",
+      "scale": {
+        "domain": ["Temporary", "Permanent", "Australian Citizens", "NZ Citizens"],
+        "range": ["#2E86C1", "#1B4F72", "#BDC3C7", "#E67E22"]
+      },
+      "legend": { "title": null, "orient": "right", "labelFontSize": 13, "labelColor": "#1A252F" }
+    },
+    "tooltip": [
+      { "field": "group", "title": "Visa Group" },
+      { "field": "arrivals", "title": "Arrivals", "format": "," }
+    ]
+  },
+  "config": { "background": "transparent", "view": { "stroke": "transparent" } }
+}

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 360,
+  "title": {
+    "text": "20 Years of Overseas Migration: The Surge and the Crash",
+    "subtitle": "Total overseas migrant arrivals and departures, Australia, 2004-05 to 2024-25",
+    "fontSize": 16, "subtitleFontSize": 12,
+    "subtitleColor": "#566573", "anchor": "start", "color": "#1A252F", "offset": 10
+  },
+  "data": { "url": "data/nom_overview.csv" },
+  "layer": [
+    {
+      "mark": { "type": "area", "opacity": 0.55, "line": { "color": "#2E86C1", "strokeWidth": 2.5 }, "color": "#2E86C1", "interpolate": "monotone" },
+      "encoding": {
+        "x": { "field": "year", "type": "ordinal", "axis": { "labelAngle": -40, "labelFontSize": 11, "title": null, "grid": false, "labelColor": "#566573", "domainColor": "#D5D8DC", "tickColor": "#D5D8DC" } },
+        "y": { "field": "arrivals", "type": "quantitative", "title": "Number of People", "axis": { "format": "~s", "labelFontSize": 11, "grid": true, "gridColor": "#EAECEE", "titleFontSize": 12, "titlePadding": 10, "titleColor": "#566573", "labelColor": "#566573" } },
+        "tooltip": [
+          { "field": "year",       "title": "Year" },
+          { "field": "arrivals",   "title": "Arrivals",   "format": "," },
+          { "field": "departures", "title": "Departures", "format": "," },
+          { "field": "nom",        "title": "Net Migration (NOM)", "format": "," }
+        ]
+      }
+    },
+    {
+      "mark": { "type": "area", "opacity": 0.45, "line": { "color": "#E74C3C", "strokeWidth": 2 }, "color": "#E74C3C", "interpolate": "monotone" },
+      "encoding": {
+        "x": { "field": "year", "type": "ordinal" },
+        "y": { "field": "departures", "type": "quantitative" },
+        "tooltip": [
+          { "field": "year",       "title": "Year" },
+          { "field": "arrivals",   "title": "Arrivals",   "format": "," },
+          { "field": "departures", "title": "Departures", "format": "," },
+          { "field": "nom",        "title": "Net Migration (NOM)", "format": "," }
+        ]
+      }
+    },
+    {
+      "data": { "values": [
+        { "year": "2022-23", "arrivals": 738410, "label": "Record: 738,410 arrivals" },
+        { "year": "2020-21", "arrivals": 146000, "label": "COVID crash: 146,000" }
+      ]},
+      "mark": { "type": "text", "fontWeight": "bold", "fontSize": 11, "align": "center", "dy": -16, "color": "#1A252F" },
+      "encoding": {
+        "x": { "field": "year", "type": "ordinal" },
+        "y": { "field": "arrivals", "type": "quantitative" },
+        "text": { "field": "label" }
+      }
+    },
+    {
+      "data": { "values": [
+        { "year": "2022-23", "arrivals": 738410 },
+        { "year": "2020-21", "arrivals": 146000 }
+      ]},
+      "mark": { "type": "point", "size": 100, "filled": true, "color": "#1B4F72" },
+      "encoding": {
+        "x": { "field": "year", "type": "ordinal" },
+        "y": { "field": "arrivals", "type": "quantitative" }
+      }
+    },
+    {
+      "data": { "values": [
+        { "year": "2007-08", "arrivals": 640000, "label": "Arrivals", "col": "a" },
+        { "year": "2007-08", "arrivals": 560000, "label": "Departures", "col": "b" }
+      ]},
+      "mark": { "type": "text", "fontSize": 12, "fontWeight": "bold", "align": "left", "dx": 4 },
+      "encoding": {
+        "x": { "field": "year", "type": "ordinal" },
+        "y": { "field": "arrivals", "type": "quantitative" },
+        "text": { "field": "label" },
+        "color": { "field": "col", "type": "nominal", "scale": { "domain": ["a","b"], "range": ["#2E86C1","#E74C3C"] }, "legend": null }
+      }
+    }
+  ],
+  "resolve": { "scale": { "y": "shared" } },
+  "config": { "background": "transparent", "view": { "stroke": "transparent" } }
+}

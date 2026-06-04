@@ -1,0 +1,105 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 420,
+  "title": {
+    "text": "What Grows an LGA? Natural Increase vs Overseas Migration",
+    "subtitle": "Each dot is one Local Government Area. Size = overseas arrivals. Colour = state. Filter by state below.",
+    "fontSize": 16, "subtitleFontSize": 12,
+    "subtitleColor": "#566573", "anchor": "start", "color": "#1A252F", "offset": 10
+  },
+  "data": { "url": "data/lga_2425.csv" },
+  "transform": [
+    { "filter": "datum.net_overseas != null && datum.nat_increase != null" }
+  ],
+  "params": [
+    {
+      "name": "state_sel",
+      "bind": {
+        "input": "select",
+        "options": [null,"New South Wales","Victoria","Queensland","South Australia","Western Australia","Tasmania","Northern Territory","Australian Capital Territory"],
+        "labels":  ["All States","NSW","Victoria","Queensland","South Australia","Western Australia","Tasmania","Northern Territory","ACT"],
+        "name": "Filter by State: "
+      }
+    }
+  ],
+  "layer": [
+    {
+      "mark": { "type": "rule", "color": "#D5D8DC", "strokeDash": [4,4], "strokeWidth": 1 },
+      "encoding": { "x": { "datum": 0 } }
+    },
+    {
+      "mark": { "type": "rule", "color": "#D5D8DC", "strokeDash": [4,4], "strokeWidth": 1 },
+      "encoding": { "y": { "datum": 0 } }
+    },
+    {
+      "data": { "values": [
+        { "lx": -500, "ly": 24000, "label": "Overseas migration carries growth" },
+        { "lx": 1500, "ly": 24000, "label": "Growing on all fronts" },
+        { "lx": -500, "ly": -600,  "label": "Structural decline" },
+        { "lx": 1500, "ly": -600,  "label": "Natural growth only" }
+      ]},
+      "mark": { "type": "text", "fontSize": 11, "fontStyle": "italic", "color": "#BDC3C7", "align": "left" },
+      "encoding": {
+        "x": { "field": "lx", "type": "quantitative" },
+        "y": { "field": "ly", "type": "quantitative" },
+        "text": { "field": "label" }
+      }
+    },
+    {
+      "transform": [ { "filter": "state_sel == null || datum.state == state_sel" } ],
+      "mark": { "type": "circle", "opacity": 0.65, "stroke": "white", "strokeWidth": 0.5 },
+      "encoding": {
+        "x": {
+          "field": "nat_increase", "type": "quantitative",
+          "title": "Natural Increase (Births minus Deaths)",
+          "axis": {
+            "format": "~s",
+            "labelFontSize": 11, "grid": true, "gridColor": "#EAECEE",
+            "titleFontSize": 12, "titlePadding": 10,
+            "titleColor": "#566573", "labelColor": "#566573"
+          }
+        },
+        "y": {
+          "field": "net_overseas", "type": "quantitative",
+          "title": "Net Overseas Migration",
+          "axis": {
+            "format": "~s",
+            "labelFontSize": 11, "grid": true, "gridColor": "#EAECEE",
+            "titleFontSize": 12, "titlePadding": 10,
+            "titleColor": "#566573", "labelColor": "#566573"
+          }
+        },
+        "size": {
+          "field": "os_arrivals", "type": "quantitative",
+          "scale": { "type": "sqrt", "range": [20, 700] },
+          "legend": {
+            "title": "OS Arrivals", "values": [500, 2000, 5000, 15000],
+            "labelFontSize": 10, "titleFontSize": 11,
+            "orient": "bottom-right", "titleColor": "#1A252F", "labelColor": "#566573"
+          }
+        },
+        "color": {
+          "field": "state", "type": "nominal",
+          "scale": {
+            "domain": ["New South Wales","Victoria","Queensland","South Australia","Western Australia","Tasmania","Northern Territory","Australian Capital Territory"],
+            "range": ["#1B4F72","#2E86C1","#28B463","#E67E22","#E74C3C","#8E44AD","#17A589","#D4AC0D"]
+          },
+          "legend": {
+            "title": "State", "labelFontSize": 11, "titleFontSize": 12,
+            "orient": "top-right", "titleColor": "#1A252F", "labelColor": "#566573"
+          }
+        },
+        "tooltip": [
+          { "field": "lga_name",    "title": "LGA" },
+          { "field": "state",       "title": "State" },
+          { "field": "nat_increase","title": "Natural Increase",       "format": "," },
+          { "field": "net_overseas","title": "Net Overseas Migration", "format": "," },
+          { "field": "net_internal","title": "Net Internal Migration", "format": "," },
+          { "field": "os_arrivals", "title": "OS Arrivals",            "format": "," }
+        ]
+      }
+    }
+  ],
+  "config": { "background": "transparent", "view": { "stroke": "transparent" } }
+}

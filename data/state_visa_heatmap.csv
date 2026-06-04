@@ -1,0 +1,65 @@
+state,state_code,visa_category,arrivals,state_total,proportion,state_abbrev
+New South Wales,1,Family,8460,116960,7.2,NSW
+New South Wales,1,Skilled Permanent,12560,116960,10.7,NSW
+New South Wales,1,Humanitarian,4440,116960,3.8,NSW
+New South Wales,1,Student HE,45620,116960,39.0,NSW
+New South Wales,1,Student VET,2910,116960,2.5,NSW
+New South Wales,1,Skilled Temp,14560,116960,12.4,NSW
+New South Wales,1,Working Holiday,25240,116960,21.6,NSW
+New South Wales,1,Other Permanent,3170,116960,2.7,NSW
+Victoria,2,Family,8270,98840,8.4,VIC
+Victoria,2,Skilled Permanent,9980,98840,10.1,VIC
+Victoria,2,Humanitarian,5690,98840,5.8,VIC
+Victoria,2,Student HE,41560,98840,42.0,VIC
+Victoria,2,Student VET,2260,98840,2.3,VIC
+Victoria,2,Skilled Temp,9890,98840,10.0,VIC
+Victoria,2,Working Holiday,18410,98840,18.6,VIC
+Victoria,2,Other Permanent,2780,98840,2.8,VIC
+Queensland,3,Family,3100,54940,5.6,QLD
+Queensland,3,Skilled Permanent,4820,54940,8.8,QLD
+Queensland,3,Humanitarian,2230,54940,4.1,QLD
+Queensland,3,Student HE,15000,54940,27.3,QLD
+Queensland,3,Student VET,1940,54940,3.5,QLD
+Queensland,3,Skilled Temp,9560,54940,17.4,QLD
+Queensland,3,Working Holiday,17030,54940,31.0,QLD
+Queensland,3,Other Permanent,1260,54940,2.3,QLD
+South Australia,4,Family,1630,19160,8.5,SA
+South Australia,4,Skilled Permanent,4430,19160,23.1,SA
+South Australia,4,Humanitarian,1280,19160,6.7,SA
+South Australia,4,Student HE,7060,19160,36.8,SA
+South Australia,4,Student VET,470,19160,2.5,SA
+South Australia,4,Skilled Temp,1810,19160,9.4,SA
+South Australia,4,Working Holiday,2160,19160,11.3,SA
+South Australia,4,Other Permanent,320,19160,1.7,SA
+Western Australia,5,Family,2310,44600,5.2,WA
+Western Australia,5,Skilled Permanent,4980,44600,11.2,WA
+Western Australia,5,Humanitarian,690,44600,1.5,WA
+Western Australia,5,Student HE,12770,44600,28.6,WA
+Western Australia,5,Student VET,920,44600,2.1,WA
+Western Australia,5,Skilled Temp,8170,44600,18.3,WA
+Western Australia,5,Working Holiday,13930,44600,31.2,WA
+Western Australia,5,Other Permanent,830,44600,1.9,WA
+Tasmania,6,Family,140,2950,4.7,TAS
+Tasmania,6,Skilled Permanent,960,2950,32.5,TAS
+Tasmania,6,Humanitarian,250,2950,8.5,TAS
+Tasmania,6,Student HE,490,2950,16.6,TAS
+Tasmania,6,Student VET,50,2950,1.7,TAS
+Tasmania,6,Skilled Temp,530,2950,18.0,TAS
+Tasmania,6,Working Holiday,490,2950,16.6,TAS
+Tasmania,6,Other Permanent,40,2950,1.4,TAS
+Northern Territory,7,Family,100,3580,2.8,NT
+Northern Territory,7,Skilled Permanent,880,3580,24.6,NT
+Northern Territory,7,Humanitarian,120,3580,3.4,NT
+Northern Territory,7,Student HE,830,3580,23.2,NT
+Northern Territory,7,Student VET,50,3580,1.4,NT
+Northern Territory,7,Skilled Temp,750,3580,20.9,NT
+Northern Territory,7,Working Holiday,820,3580,22.9,NT
+Northern Territory,7,Other Permanent,30,3580,0.8,NT
+Australian Capital Territory,8,Family,380,6230,6.1,ACT
+Australian Capital Territory,8,Skilled Permanent,1790,6230,28.7,ACT
+Australian Capital Territory,8,Humanitarian,170,6230,2.7,ACT
+Australian Capital Territory,8,Student HE,2940,6230,47.2,ACT
+Australian Capital Territory,8,Student VET,90,6230,1.4,ACT
+Australian Capital Territory,8,Skilled Temp,510,6230,8.2,ACT
+Australian Capital Territory,8,Working Holiday,250,6230,4.0,ACT
+Australian Capital Territory,8,Other Permanent,100,6230,1.6,ACT

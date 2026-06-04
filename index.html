@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Australia's Migration Tides — FIT2179 DV2</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+
+  <script src="https://cdn.jsdelivr.net/npm/vega@5.20.2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5.1.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6.17.0"></script>
+
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    .vega-embed { width: 100% !important; }
+    .vega-embed canvas, .vega-embed svg { width: 100% !important; max-width: 100% !important; }
+  </style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<nav class="sticky-nav">
+  <div class="page-wrapper">
+    <span class="nav-logo">Migration Tides</span>
+    <ul class="nav-links">
+      <li><a href="#act1">Big Picture</a></li>
+      <li><a href="#act2">Who Comes?</a></li>
+      <li><a href="#act3">Where They Land</a></li>
+      <li><a href="#act4">Your Suburb</a></li>
+      <li><a href="#act5">Why Visitors Come</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="page-wrapper">
+    <p class="hero-eyebrow">Australia · Overseas Migration · 2004 to 2025</p>
+    <h1 class="hero-headline">
+      In 2022-23, more people moved to Australia<br/>
+      than in any year on record.<br/>
+      <em>Then it slowed.</em>
+    </h1>
+    <p class="hero-subhead">
+      This is the story of Australia's migration rollercoaster. Who drove the surge,
+      which states absorbed the pressure, and what it means for the local areas where
+      Australians actually live. Scroll to explore 20 years of real ABS data.
+    </p>
+    <div class="kpi-row">
+      <div class="kpi-block">
+        <div class="kpi-number">738,410</div>
+        <div class="kpi-label">overseas arrivals in 2022-23, a new all-time record</div>
+      </div>
+      <div class="kpi-block">
+        <div class="kpi-number">146,000</div>
+        <div class="kpi-label">arrivals in 2020-21 during COVID, the lowest in 20 years</div>
+      </div>
+      <div class="kpi-block">
+        <div class="kpi-number">538,340</div>
+        <div class="kpi-label">net overseas migration gain in 2022-23</div>
+      </div>
+      <div class="kpi-block">
+        <div class="kpi-number">568,370</div>
+        <div class="kpi-label">arrivals in 2024-25, still historically high</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACT 1 -->
+<section class="act-section" id="act1">
+  <div class="page-wrapper">
+    <span class="act-tag">Act 1</span>
+    <h2 class="act-title">The Big Picture</h2>
+    <p class="act-intro">
+      Australia has always been a nation shaped by migration. But nothing in the past two decades
+      looked anything like 2020 to 2024. Border closures in March 2020 reduced overseas arrivals
+      to a trickle, just 146,000 in 2020-21 compared to over half a million the year before.
+      When borders reopened, the backlog of deferred students, workers, and families created a
+      wave that broke every record.
+    </p>
+
+    <div class="annotation-chips">
+      <span class="annotation-chip">Record high: 738,410 arrivals in 2022-23</span>
+      <span class="annotation-chip">COVID crash: 146,000 arrivals in 2020-21</span>
+      <span class="annotation-chip">Source: ABS Cat. 3407.0 Table 4.1</span>
+    </div>
+
+    <div class="chart-card">
+      <div id="chart1"></div>
+      <p class="chart-source">ABS Overseas Migration 2024-25, Table 4.1 (released 19 Dec 2025). Blue area = arrivals, red area = departures.</p>
+    </div>
+
+    <div class="bridge-text">
+      Raw arrivals do not tell the whole story. Australia's population grows by the
+      <strong>difference</strong> between arrivals and departures, called Net Overseas Migration (NOM).
+      Departures stayed relatively stable while arrivals swung wildly, producing the dramatic peaks you see below.
+    </div>
+
+    <div class="chart-card">
+      <div id="chart2"></div>
+      <p class="chart-source">ABS Overseas Migration 2024-25, Table 4.1. NOM = total arrivals minus total departures per year.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ACT 2 -->
+<section class="act-section" id="act2">
+  <div class="page-wrapper">
+    <span class="act-tag">Act 2</span>
+    <h2 class="act-title">Who Comes?</h2>
+    <p class="act-intro">
+      Australia's migration program is split into <strong>permanent</strong> and <strong>temporary</strong>
+      streams. The post-COVID surge was overwhelmingly driven by temporary migrants rushing back
+      after a two-year gap. In 2022-23, temporary visas made up roughly 85% of all arrivals while
+      permanent visa share fell to its lowest in two decades.
+    </p>
+
+    <div class="insight-row">
+      <div class="insight-pill">
+        <div class="i-number">~85%</div>
+        <div class="i-label">of 2022-23 arrivals were on temporary visas</div>
+      </div>
+      <div class="insight-pill">
+        <div class="i-number">277,760</div>
+        <div class="i-label">student arrivals in 2022-23, up from just 1,510 in 2020-21</div>
+      </div>
+      <div class="insight-pill">
+        <div class="i-number">73,670</div>
+        <div class="i-label">working holiday arrivals in 2022-23, nearly double pre-COVID levels</div>
+      </div>
+      <div class="insight-pill">
+        <div class="i-number">42%</div>
+        <div class="i-label">of all 2020-21 arrivals were Australian citizens returning home</div>
+      </div>
+    </div>
+
+    <div class="bridge-text">
+      The stacked area chart below shows the raw volume of arrivals for each visa group across
+      20 years. You can see the COVID collapse affecting all groups simultaneously, and the
+      surge year where temporary arrivals created a towering spike. Click any legend item to
+      isolate that group across the full timeline.
+    </div>
+
+    <div class="chart-card">
+      <div id="chart3"></div>
+      <p class="chart-source">ABS 3407.0 Table 4.1. Cell colour = percentage share of total arrivals for that year. Hover for exact figures.</p>
+    </div>
+
+    <div class="bridge-text">
+      The donut chart below cuts through the noise and answers one question directly: in the
+      record surge year 2022-23, what actually drove Australia's population growth? The answer
+      is almost entirely overseas migration. Natural increase, meaning more births than deaths,
+      accounted for only 16% of all growth that year.
+    </div>
+
+    <div class="chart-card">
+      <div id="chart4"></div>
+      <p class="chart-source">ABS Regional Population 2024-25, Table 1. Population growth components, 2022-23 surge year.</p>
+    </div>
+
+    <div class="bridge-text">
+      Students deserve their own chart. Higher education, VET, and other education each tell a
+      different story. VET's collapse predates COVID. It peaked in 2008-09 and has never recovered.
+      Higher education recovered fastest and hardest after the borders reopened.
+    </div>
+
+    <div class="chart-card">
+      <div id="chart5"></div>
+      <p class="chart-source">ABS 3407.0 Table 4.1, student sub-categories. Click legend to highlight a student type.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ACT 3 -->
+<section class="act-section" id="act3">
+  <div class="page-wrapper">
+    <span class="act-tag">Act 3</span>
+    <h2 class="act-title">Where Do They Land?</h2>
+    <p class="act-intro">
+      Australia has eight states and territories, each with different economies, universities,
+      and migration programs. The choropleth map below shows the record 2022-23 surge year.
+      NSW and VIC together absorbed over 60% of all net migration. The lollipop chart puts the
+      exact numbers side by side so you can compare scale at a glance.
+    </p>
+
+    <div class="chart-card">
+      <div id="chart6"></div>
+      <p class="chart-source">ABS 3407.0 Tables 4.2 to 4.9. Net Overseas Migration per state, 2022-23 surge year. Hover for state details.</p>
+    </div>
+
+    <div class="bridge-text">
+      The map shows geography but obscures composition. The pie chart below answers a different
+      question: in the record 2022-23 surge, what type of migrants actually arrived? The answer
+      is overwhelmingly temporary. Students, working holidaymakers, and skilled contract workers
+      made up more than 80% of all arrivals in a single year.
+    </div>
+
+    <div class="chart-card">
+      <div id="chart7"></div>
+      <p class="chart-source">ABS 3407.0 Table 4.1. Visa group breakdown of all overseas arrivals, 2022-23 surge year.</p>
+    </div>
+
+    <div class="bridge-text">
+      Each state does not just receive different volumes. It receives a different <strong>type</strong>
+      of migrant. The heatmap below shows the visa mix for every state in 2024-25. Darker cells
+      mean that category dominates that state's intake. NSW and VIC are heavily student-driven.
+      WA stands out for skilled temporary. NT skews toward skilled workers filling remote roles.
+    </div>
+
+    <div class="chart-card">
+      <div id="chart8"></div>
+      <p class="chart-source">ABS 3407.0 Tables 4.2 to 4.9. Share (%) of each visa category within each state, 2024-25. Hover for exact figures.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ACT 4 -->
+<section class="act-section" id="act4">
+  <div class="page-wrapper">
+    <span class="act-tag">Act 4</span>
+    <h2 class="act-title">Your Suburb: The Local Story</h2>
+    <p class="act-intro">
+      States are useful administrative units, but Australians live in suburbs, towns, and local
+      government areas. The national surge did not land evenly. Some LGAs absorbed thousands of
+      new overseas arrivals while others saw net losses through internal migration even as overseas
+      numbers rose. The map below shows where migrants actually concentrated across Australia in 2024-25.
+    </p>
+
+    <div class="insight-row">
+      <div class="insight-pill">
+        <div class="i-number">23,684</div>
+        <div class="i-label">net overseas migrants to Brisbane in 2024-25, the highest of any LGA</div>
+      </div>
+      <div class="insight-pill">
+        <div class="i-number">548</div>
+        <div class="i-label">Local Government Areas tracked by ABS across Australia</div>
+      </div>
+      <div class="insight-pill">
+        <div class="i-number">Net loss</div>
+        <div class="i-label">many inner-city LGAs show negative net internal migration as residents move to outer suburbs</div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div id="chart9"></div>
+      <p class="chart-source">ABS Regional Population 2024-25, Table 1 (released 31 Mar 2026). Circle size = net overseas migration. Hover for LGA details.</p>
+    </div>
+
+    <div class="bridge-text">
+      Overseas migration is only one way an LGA grows. Some areas grow through natural increase,
+      meaning more births than deaths. Others attract internal migrants. Plotting every LGA on
+      two axes at once reveals the full picture. The quadrant an LGA sits in tells you its growth
+      story. Use the dropdown to filter by state.
+    </div>
+
+    <div class="chart-card">
+      <div id="chart10"></div>
+      <p class="chart-source">ABS Regional Population 2024-25, Table 1. Natural increase = births minus deaths. Use the dropdown to filter by state.</p>
+    </div>
+
+    <div class="bridge-text">
+      Zooming out to the national scale: when you add up all 548 LGAs, what drove Australia's
+      total population growth each year from 2021 to 2025? Overseas migration went from
+      near-zero in 2021-22 to 84% of all growth by 2022-23, then eased back as borders
+      settled into a new normal.
+    </div>
+
+    <div class="chart-card">
+      <div id="chart11"></div>
+      <p class="chart-source">ABS Regional Population 2024-25, Table 1. Components aggregated across all 548 LGAs nationally.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ACT 5 -->
+<section class="act-section" id="act5">
+  <div class="page-wrapper">
+    <span class="act-tag">Act 5</span>
+    <h2 class="act-title">Why Visitors Come</h2>
+    <p class="act-intro">
+      So far every chart has focused on long-term migrants. But Australia also receives millions of
+      short-term visitors each year: tourists, business travellers, and people visiting family.
+      Their story runs in parallel to long-term migration. This monthly data goes back to 1991,
+      giving us 35 years of arrivals broken down by journey purpose.
+    </p>
+
+    <div class="chart-card">
+      <div id="chart12"></div>
+      <p class="chart-source">ABS Cat. 3401.0. Annual short-term visitor arrivals by journey purpose, 1991 to 2025. Click legend to highlight.</p>
+    </div>
+
+    <div class="bridge-text">
+      The final chart brings the story home to the suburb level. Across all 548 LGAs in Australia,
+      ten places absorbed a disproportionate share of overseas migration in 2024-25. Brisbane alone
+      received more than 23,000 net overseas migrants, more than any other LGA in the country.
+      The top ten are almost entirely concentrated in Queensland, Victoria, and New South Wales.
+    </div>
+
+    <div class="chart-card">
+      <div id="chart13"></div>
+      <p class="chart-source">ABS Regional Population 2024-25, Table 1. Top 10 LGAs by net overseas migration, 2024-25. Hover for full details.</p>
+    </div>
+
+    <p class="act-intro" style="margin-top: 36px; margin-bottom: 0;">
+      Australia's migration story is not a single headline. It is a system. Students and working
+      holidaymakers fill labour market gaps and fund universities. Permanent skilled migrants settle
+      into cities already stretched for housing. Regional areas continue to lose young people through
+      internal migration despite policy efforts to redirect settlement. Understanding where that
+      system strains and where it succeeds is what this visualisation set out to show.
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="page-wrapper">
+    <div class="footer-grid">
+      <div>
+        <h3 class="footer-title">Australia's Migration Tides</h3>
+        <p class="footer-text">
+          An interactive data visualisation exploring Australia's overseas migration from
+          2004-05 to 2024-25. Who comes, who stays, and where they land.<br/><br/>
+          Produced for <strong>FIT2179</strong>, Monash University, Semester 1, 2026.
+          Built with <a href="https://vega.github.io/vega-lite/" target="_blank">Vega-Lite v5</a>.
+        </p>
+      </div>
+      <div>
+        <p class="footer-col-title">Data Sources</p>
+        <ul class="footer-list">
+          <li>
+            <a href="https://www.abs.gov.au/statistics/people/population/overseas-migration" target="_blank">ABS Cat. 3407.0 — Overseas Migration, 2024-25</a><br/>
+            Tables 4.1 to 4.9. Released 19 Dec 2025.
+          </li>
+          <li>
+            <a href="https://www.abs.gov.au/statistics/people/population/regional-population" target="_blank">ABS Cat. 3218.0 — Regional Population, 2024-25</a><br/>
+            LGA components table. Released 31 Mar 2026.
+          </li>
+          <li>
+            <a href="https://www.abs.gov.au/statistics/industry/tourism-and-transport/overseas-arrivals-and-departures-australia" target="_blank">ABS Cat. 3401.0 — Overseas Arrivals and Departures</a><br/>
+            Monthly data, Jan 1991 to Mar 2026.
+          </li>
+          <li>State boundaries: <a href="https://github.com/rowanhogan/australian-states" target="_blank">rowanhogan/australian-states (GitHub)</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">About</p>
+        <ul class="footer-list">
+          <li><strong style="color:rgba(255,255,255,0.65)">Unit:</strong> FIT2179</li>
+          <li><strong style="color:rgba(255,255,255,0.65)">Institution:</strong> Monash University</li>
+          <li><strong style="color:rgba(255,255,255,0.65)">Date:</strong> May 2026</li>
+          <li><strong style="color:rgba(255,255,255,0.65)">AI tools:</strong> Claude by Anthropic was used to assist with this project.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>2026 · FIT2179 · Monash University</p>
+      <p>Data: Commonwealth of Australia (ABS) 2025-2026</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/vega_lite_vis.js"></script>
+<script>
+  window.addEventListener('scroll', () => {
+    const sc = document.documentElement.scrollTop;
+    const h  = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    document.getElementById('progressBar').style.width = (sc / h * 100) + '%';
+  });
+</script>
+</body>
+</html>

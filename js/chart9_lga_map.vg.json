@@ -1,0 +1,93 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 500,
+  "title": {
+    "text": "Where Migrants Concentrate: Key Cities and Regions",
+    "subtitle": "Circle size = net overseas migration per LGA, 2024-25. Hover for details.",
+    "fontSize": 16,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#566573",
+    "anchor": "start",
+    "color": "#1A252F",
+    "offset": 10
+  },
+  "projection": {
+    "type": "mercator",
+    "center": [133, -27],
+    "scale": 720
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "data/au_states_2024_25.geojson",
+        "format": { "type": "json", "property": "features" }
+      },
+      "mark": {
+        "type": "geoshape",
+        "fill": "#D6EAF8",
+        "stroke": "white",
+        "strokeWidth": 1.2
+      }
+    },
+    {
+      "data": { "url": "data/lga_mapped.csv" },
+      "transform": [
+        { "filter": "datum.net_overseas > 0" }
+      ],
+      "mark": {
+        "type": "circle",
+        "opacity": 0.70,
+        "stroke": "white",
+        "strokeWidth": 0.8
+      },
+      "encoding": {
+        "longitude": { "field": "lon", "type": "quantitative" },
+        "latitude":  { "field": "lat", "type": "quantitative" },
+        "size": {
+          "field": "net_overseas",
+          "type": "quantitative",
+          "scale": { "type": "sqrt", "range": [30, 2400] },
+          "legend": {
+            "title": "Net Overseas Migration",
+            "values": [500, 2000, 5000, 10000, 20000],
+            "labelFontSize": 11,
+            "titleFontSize": 12,
+            "orient": "bottom-right",
+            "titleColor": "#1A252F",
+            "labelColor": "#566573",
+            "symbolFillColor": "#2E86C1"
+          }
+        },
+        "color": {
+          "field": "state",
+          "type": "nominal",
+          "scale": {
+            "domain": ["New South Wales","Victoria","Queensland","South Australia","Western Australia","Tasmania","Northern Territory","Australian Capital Territory"],
+            "range": ["#1B4F72","#2E86C1","#28B463","#E67E22","#E74C3C","#8E44AD","#17A589","#D4AC0D"]
+          },
+          "legend": {
+            "title": "State",
+            "labelFontSize": 11,
+            "titleFontSize": 12,
+            "orient": "top-right",
+            "titleColor": "#1A252F",
+            "labelColor": "#566573"
+          }
+        },
+        "tooltip": [
+          { "field": "lga_name",    "title": "LGA" },
+          { "field": "state",       "title": "State" },
+          { "field": "net_overseas","title": "Net Overseas Migration", "format": "," },
+          { "field": "os_arrivals", "title": "OS Arrivals",            "format": "," },
+          { "field": "nat_increase","title": "Natural Increase",       "format": "," },
+          { "field": "net_internal","title": "Net Internal Migration", "format": "," }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "view": { "stroke": "transparent" },
+    "background": "transparent"
+  }
+}

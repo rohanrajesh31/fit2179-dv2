@@ -1,0 +1,43 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 320,
+  "title": {
+    "text": "Migration Volume by Visa Group, 2004-05 to 2024-25",
+    "subtitle": "Stacked areas show how the mix of permanent, temporary and citizen arrivals shifted. Click legend to highlight.",
+    "fontSize": 16, "subtitleFontSize": 12,
+    "subtitleColor": "#566573", "anchor": "start", "color": "#1A252F", "offset": 10
+  },
+  "data": { "url": "data/visa_groups.csv" },
+  "params": [
+    { "name": "grp", "select": { "type": "point", "fields": ["group"] }, "bind": "legend" }
+  ],
+  "mark": { "type": "area", "interpolate": "monotone", "opacity": 0.8, "line": { "strokeWidth": 1.5 } },
+  "encoding": {
+    "x": {
+      "field": "year", "type": "ordinal",
+      "axis": { "labelAngle": -40, "labelFontSize": 11, "title": null, "grid": false, "labelColor": "#566573", "domainColor": "#D5D8DC", "tickColor": "#D5D8DC" }
+    },
+    "y": {
+      "field": "arrivals", "type": "quantitative",
+      "stack": "zero",
+      "title": "Arrivals",
+      "axis": { "format": "~s", "labelFontSize": 11, "grid": true, "gridColor": "#EAECEE", "titleFontSize": 12, "titlePadding": 10, "titleColor": "#566573", "labelColor": "#566573" }
+    },
+    "color": {
+      "field": "group", "type": "nominal",
+      "scale": {
+        "domain": ["Temporary", "Permanent", "Australian Citizens", "NZ Citizens"],
+        "range": ["#2E86C1", "#1B4F72", "#BDC3C7", "#E67E22"]
+      },
+      "legend": { "title": "Visa Group", "orient": "right", "labelFontSize": 12, "titleFontSize": 12, "labelColor": "#1A252F", "titleColor": "#1A252F" }
+    },
+    "opacity": { "condition": { "param": "grp", "value": 0.85 }, "value": 0.15 },
+    "tooltip": [
+      { "field": "year",     "title": "Year" },
+      { "field": "group",    "title": "Visa Group" },
+      { "field": "arrivals", "title": "Arrivals", "format": "," }
+    ]
+  },
+  "config": { "background": "transparent", "view": { "stroke": "transparent" } }
+}

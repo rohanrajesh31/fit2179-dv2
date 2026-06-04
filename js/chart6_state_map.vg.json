@@ -1,0 +1,57 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 480,
+  "title": {
+    "text": "Net Overseas Migration by State, 2022-23",
+    "subtitle": "The record surge year. Hover over each state for detailed figures.",
+    "fontSize": 16, "subtitleFontSize": 12,
+    "subtitleColor": "#566573", "anchor": "start", "color": "#1A252F", "offset": 10
+  },
+  "projection": { "type": "mercator", "center": [133, -27], "scale": 720 },
+  "layer": [
+    {
+      "data": {
+        "url": "data/au_states_2022_23.geojson",
+        "format": { "type": "json", "property": "features" }
+      },
+      "mark": { "type": "geoshape", "stroke": "white", "strokeWidth": 1.5 },
+      "encoding": {
+        "color": {
+          "field": "properties.nom", "type": "quantitative",
+          "scale": {
+            "type": "threshold",
+            "domain": [10000, 40000, 80000, 130000, 170000],
+            "range": ["#D6EAF8","#AED6F1","#5DADE2","#2E86C1","#1A5276","#0B2545"]
+          },
+          "legend": { "title": "Net Overseas Migration", "format": ",", "labelFontSize": 11, "titleFontSize": 12, "orient": "bottom-right", "titleColor": "#1A252F", "labelColor": "#566573" }
+        },
+        "tooltip": [
+          { "field": "properties.STATE_NAME", "title": "State/Territory" },
+          { "field": "properties.nom",        "title": "Net Overseas Migration", "format": "," },
+          { "field": "properties.arrivals",   "title": "Total Arrivals",         "format": "," },
+          { "field": "properties.year",       "title": "Year" }
+        ]
+      }
+    },
+    {
+      "data": { "values": [
+        { "lon": 147.0, "lat": -32.5, "abbrev": "NSW" },
+        { "lon": 144.5, "lat": -37.2, "abbrev": "VIC" },
+        { "lon": 144.5, "lat": -22.5, "abbrev": "QLD" },
+        { "lon": 135.5, "lat": -30.0, "abbrev": "SA"  },
+        { "lon": 122.0, "lat": -26.5, "abbrev": "WA"  },
+        { "lon": 146.5, "lat": -42.0, "abbrev": "TAS" },
+        { "lon": 133.5, "lat": -19.5, "abbrev": "NT"  },
+        { "lon": 149.1, "lat": -35.5, "abbrev": "ACT" }
+      ]},
+      "mark": { "type": "text", "fontSize": 12, "fontWeight": "bold", "color": "white" },
+      "encoding": {
+        "longitude": { "field": "lon", "type": "quantitative" },
+        "latitude":  { "field": "lat", "type": "quantitative" },
+        "text":      { "field": "abbrev", "type": "nominal" }
+      }
+    }
+  ],
+  "config": { "view": { "stroke": "transparent" }, "background": "transparent" }
+}

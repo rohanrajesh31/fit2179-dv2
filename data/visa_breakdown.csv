@@ -1,0 +1,295 @@
+year,visa_category,arrivals
+2004-05,Family,28430
+2005-06,Family,30400
+2006-07,Family,32480
+2007-08,Family,33100
+2008-09,Family,35060
+2009-10,Family,35580
+2010-11,Family,33730
+2011-12,Family,34770
+2012-13,Family,35230
+2013-14,Family,35510
+2014-15,Family,32050
+2015-16,Family,31590
+2016-17,Family,29680
+2017-18,Family,26280
+2018-19,Family,24290
+2019-20,Family,20300
+2020-21,Family,15650
+2021-22,Family,25910
+2022-23,Family,21100
+2023-24,Family,23120
+2024-25,Family,24390
+2004-05,Skilled Permanent,35540
+2005-06,Skilled Permanent,42750
+2006-07,Skilled Permanent,47540
+2007-08,Skilled Permanent,51600
+2008-09,Skilled Permanent,48360
+2009-10,Skilled Permanent,41140
+2010-11,Skilled Permanent,33060
+2011-12,Skilled Permanent,40980
+2012-13,Skilled Permanent,38020
+2013-14,Skilled Permanent,40330
+2014-15,Skilled Permanent,42240
+2015-16,Skilled Permanent,41850
+2016-17,Skilled Permanent,46140
+2017-18,Skilled Permanent,43320
+2018-19,Skilled Permanent,38230
+2019-20,Skilled Permanent,27280
+2020-21,Skilled Permanent,14620
+2021-22,Skilled Permanent,28100
+2022-23,Skilled Permanent,35390
+2023-24,Skilled Permanent,40880
+2024-25,Skilled Permanent,40410
+2004-05,Humanitarian,13580
+2005-06,Humanitarian,12320
+2006-07,Humanitarian,12400
+2007-08,Humanitarian,9470
+2008-09,Humanitarian,11630
+2009-10,Humanitarian,9920
+2010-11,Humanitarian,9180
+2011-12,Humanitarian,7700
+2012-13,Humanitarian,8540
+2013-14,Humanitarian,13170
+2014-15,Humanitarian,11690
+2015-16,Humanitarian,11080
+2016-17,Humanitarian,24120
+2017-18,Humanitarian,12190
+2018-19,Humanitarian,15340
+2019-20,Humanitarian,13000
+2020-21,Humanitarian,590
+2021-22,Humanitarian,7780
+2022-23,Humanitarian,12970
+2023-24,Humanitarian,17590
+2024-25,Humanitarian,14870
+2004-05,Other Permanent,3650
+2005-06,Other Permanent,3640
+2006-07,Other Permanent,3770
+2007-08,Other Permanent,3940
+2008-09,Other Permanent,4000
+2009-10,Other Permanent,3990
+2010-11,Other Permanent,4320
+2011-12,Other Permanent,4250
+2012-13,Other Permanent,4960
+2013-14,Other Permanent,5340
+2014-15,Other Permanent,5510
+2015-16,Other Permanent,6070
+2016-17,Other Permanent,6270
+2017-18,Other Permanent,6130
+2018-19,Other Permanent,7530
+2019-20,Other Permanent,10320
+2020-21,Other Permanent,6090
+2021-22,Other Permanent,9320
+2022-23,Other Permanent,10930
+2023-24,Other Permanent,9350
+2024-25,Other Permanent,8540
+2004-05,Student,66180
+2005-06,Student,73090
+2006-07,Student,103730
+2007-08,Student,133730
+2008-09,Student,152760
+2009-10,Student,106660
+2010-11,Student,75350
+2011-12,Student,73270
+2012-13,Student,86210
+2013-14,Student,114330
+2014-15,Student,122130
+2015-16,Student,132130
+2016-17,Student,149410
+2017-18,Student,157630
+2018-19,Student,164340
+2019-20,Student,110440
+2020-21,Student,1510
+2021-22,Student,141420
+2022-23,Student,277760
+2023-24,Student,204130
+2024-25,Student,156710
+2004-05,Student VET,7990
+2005-06,Student VET,10500
+2006-07,Student VET,19970
+2007-08,Student VET,31420
+2008-09,Student VET,53570
+2009-10,Student VET,25710
+2010-11,Student VET,11000
+2011-12,Student VET,10150
+2012-13,Student VET,8460
+2013-14,Student VET,9740
+2014-15,Student VET,11180
+2015-16,Student VET,15270
+2016-17,Student VET,16300
+2017-18,Student VET,19650
+2018-19,Student VET,22650
+2019-20,Student VET,11420
+2020-21,Student VET,120
+2021-22,Student VET,21470
+2022-23,Student VET,38140
+2023-24,Student VET,20020
+2024-25,Student VET,8690
+2004-05,Student HE,32750
+2005-06,Student HE,42040
+2006-07,Student HE,57940
+2007-08,Student HE,73150
+2008-09,Student HE,72080
+2009-10,Student HE,56500
+2010-11,Student HE,43020
+2011-12,Student HE,41870
+2012-13,Student HE,56500
+2013-14,Student HE,79140
+2014-15,Student HE,85070
+2015-16,Student HE,89170
+2016-17,Student HE,101440
+2017-18,Student HE,106520
+2018-19,Student HE,111310
+2019-20,Student HE,75950
+2020-21,Student HE,730
+2021-22,Student HE,98410
+2022-23,Student HE,177400
+2023-24,Student HE,146660
+2024-25,Student HE,126270
+2004-05,Student Other,25440
+2005-06,Student Other,20550
+2006-07,Student Other,25810
+2007-08,Student Other,29160
+2008-09,Student Other,27110
+2009-10,Student Other,24450
+2010-11,Student Other,21330
+2011-12,Student Other,21250
+2012-13,Student Other,21260
+2013-14,Student Other,25450
+2014-15,Student Other,25870
+2015-16,Student Other,27690
+2016-17,Student Other,31670
+2017-18,Student Other,31460
+2018-19,Student Other,30390
+2019-20,Student Other,23070
+2020-21,Student Other,670
+2021-22,Student Other,21540
+2022-23,Student Other,62220
+2023-24,Student Other,37450
+2024-25,Student Other,21750
+2004-05,Skilled Temporary,17100
+2005-06,Skilled Temporary,27730
+2006-07,Skilled Temporary,35850
+2007-08,Skilled Temporary,44010
+2008-09,Skilled Temporary,44060
+2009-10,Skilled Temporary,26270
+2010-11,Skilled Temporary,35600
+2011-12,Skilled Temporary,47880
+2012-13,Skilled Temporary,43460
+2013-14,Skilled Temporary,32870
+2014-15,Skilled Temporary,31490
+2015-16,Skilled Temporary,30490
+2016-17,Skilled Temporary,32690
+2017-18,Skilled Temporary,26940
+2018-19,Skilled Temporary,32600
+2019-20,Skilled Temporary,22840
+2020-21,Skilled Temporary,8950
+2021-22,Skilled Temporary,24420
+2022-23,Skilled Temporary,49250
+2023-24,Skilled Temporary,48870
+2024-25,Skilled Temporary,45780
+2004-05,Working Holiday,12930
+2005-06,Working Holiday,17080
+2006-07,Working Holiday,21630
+2007-08,Working Holiday,29120
+2008-09,Working Holiday,34300
+2009-10,Working Holiday,33030
+2010-11,Working Holiday,43460
+2011-12,Working Holiday,54620
+2012-13,Working Holiday,59250
+2013-14,Working Holiday,54190
+2014-15,Working Holiday,51600
+2015-16,Working Holiday,50100
+2016-17,Working Holiday,50330
+2017-18,Working Holiday,50990
+2018-19,Working Holiday,49090
+2019-20,Working Holiday,43950
+2020-21,Working Holiday,1020
+2021-22,Working Holiday,20470
+2022-23,Working Holiday,73670
+2023-24,Working Holiday,80070
+2024-25,Working Holiday,78340
+2004-05,Visitors,35770
+2005-06,Visitors,36100
+2006-07,Visitors,37590
+2007-08,Visitors,49990
+2008-09,Visitors,42340
+2009-10,Visitors,40260
+2010-11,Visitors,41710
+2011-12,Visitors,42720
+2012-13,Visitors,47920
+2013-14,Visitors,44440
+2014-15,Visitors,50240
+2015-16,Visitors,60550
+2016-17,Visitors,72270
+2017-18,Visitors,79430
+2018-19,Visitors,91220
+2019-20,Visitors,117740
+2020-21,Visitors,7700
+2021-22,Visitors,47410
+2022-23,Visitors,108350
+2023-24,Visitors,85330
+2024-25,Visitors,56080
+2004-05,Other Temporary,9320
+2005-06,Other Temporary,7580
+2006-07,Other Temporary,6780
+2007-08,Other Temporary,6920
+2008-09,Other Temporary,5720
+2009-10,Other Temporary,5330
+2010-11,Other Temporary,6450
+2011-12,Other Temporary,7100
+2012-13,Other Temporary,7220
+2013-14,Other Temporary,7330
+2014-15,Other Temporary,7480
+2015-16,Other Temporary,8490
+2016-17,Other Temporary,10120
+2017-18,Other Temporary,12320
+2018-19,Other Temporary,13410
+2019-20,Other Temporary,18680
+2020-21,Other Temporary,10390
+2021-22,Other Temporary,32490
+2022-23,Other Temporary,47600
+2023-24,Other Temporary,39510
+2024-25,Other Temporary,26170
+2004-05,NZ Citizens,37330
+2005-06,NZ Citizens,38760
+2006-07,NZ Citizens,44420
+2007-08,NZ Citizens,51680
+2008-09,NZ Citizens,46890
+2009-10,NZ Citizens,38630
+2010-11,NZ Citizens,53610
+2011-12,NZ Citizens,61070
+2012-13,NZ Citizens,54120
+2013-14,NZ Citizens,37770
+2014-15,NZ Citizens,31750
+2015-16,NZ Citizens,33700
+2016-17,NZ Citizens,32330
+2017-18,NZ Citizens,30380
+2018-19,NZ Citizens,30540
+2019-20,NZ Citizens,22220
+2020-21,NZ Citizens,16950
+2021-22,NZ Citizens,24120
+2022-23,NZ Citizens,42660
+2023-24,NZ Citizens,51680
+2024-25,NZ Citizens,53020
+2004-05,Australian Citizens,69260
+2005-06,Australian Citizens,72610
+2006-07,Australian Citizens,75300
+2007-08,Australian Citizens,75830
+2008-09,Australian Citizens,80440
+2009-10,Australian Citizens,78870
+2010-11,Australian Citizens,78870
+2011-12,Australian Citizens,76070
+2012-13,Australian Citizens,77100
+2013-14,Australian Citizens,72180
+2014-15,Australian Citizens,71680
+2015-16,Australian Citizens,75800
+2016-17,Australian Citizens,79280
+2017-18,Australian Citizens,77160
+2018-19,Australian Citizens,78900
+2019-20,Australian Citizens,96410
+2020-21,Australian Citizens,61370
+2021-22,Australian Citizens,62480
+2022-23,Australian Citizens,58750
+2023-24,Australian Citizens,60840
+2024-25,Australian Citizens,64060

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 300,
+  "title": {
+    "text": "What Drove Population Growth? 2021-22 to 2024-25",
+    "subtitle": "National population growth split into natural increase and net overseas migration",
+    "fontSize": 16, "subtitleFontSize": 12,
+    "subtitleColor": "#566573", "anchor": "start", "color": "#1A252F", "offset": 10
+  },
+  "data": { "url": "data/pop_components_long.csv" },
+  "layer": [
+    {
+      "mark": { "type": "area", "opacity": 0.85, "interpolate": "monotone", "line": { "strokeWidth": 2 } },
+      "encoding": {
+        "x": { "field": "year", "type": "ordinal", "axis": { "labelFontSize": 13, "labelFontWeight": "bold", "title": null, "grid": false, "labelColor": "#1A252F", "domainColor": "#D5D8DC", "tickColor": "#D5D8DC" } },
+        "y": { "field": "value", "type": "quantitative", "stack": "zero", "title": "Population Change (persons)", "axis": { "format": "~s", "labelFontSize": 11, "grid": true, "gridColor": "#EAECEE", "titleFontSize": 12, "titlePadding": 10, "titleColor": "#566573", "labelColor": "#566573" } },
+        "color": {
+          "field": "component", "type": "nominal",
+          "scale": { "domain": ["Natural Increase","Net Overseas Migration"], "range": ["#E67E22","#2E86C1"] },
+          "legend": { "title": "Component", "orient": "top-right", "labelFontSize": 12, "titleFontSize": 12, "labelColor": "#1A252F", "titleColor": "#1A252F" }
+        },
+        "tooltip": [
+          { "field": "year",      "title": "Year" },
+          { "field": "component", "title": "Component" },
+          { "field": "value",     "title": "Persons", "format": "," }
+        ]
+      }
+    },
+    {
+      "data": { "values": [ { "year": "2022-23", "value": 641201, "label": "84% from overseas migration" } ] },
+      "mark": { "type": "text", "fontWeight": "bold", "fontSize": 11, "align": "center", "dy": -14, "color": "#1A252F" },
+      "encoding": {
+        "x":    { "field": "year",  "type": "ordinal" },
+        "y":    { "field": "value", "type": "quantitative" },
+        "text": { "field": "label" }
+      }
+    }
+  ],
+  "config": { "background": "transparent", "view": { "stroke": "transparent" } }
+}

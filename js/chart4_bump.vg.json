@@ -1,0 +1,30 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 280,
+  "title": {
+    "text": "What Drove Population Growth? 2022-23 Breakdown",
+    "subtitle": "84% of all population growth came from overseas migration in the peak surge year.",
+    "fontSize": 16, "subtitleFontSize": 12,
+    "subtitleColor": "#566573", "anchor": "start", "color": "#1A252F", "offset": 10
+  },
+  "data": { "url": "data/growth_donut.csv" },
+  "mark": { "type": "arc", "innerRadius": 80, "outerRadius": 120, "stroke": "white", "strokeWidth": 2 },
+  "encoding": {
+    "theta": { "field": "value", "type": "quantitative" },
+    "color": {
+      "field": "component", "type": "nominal",
+      "scale": {
+        "domain": ["Net Overseas Migration", "Natural Increase"],
+        "range": ["#2E86C1", "#E67E22"]
+      },
+      "legend": { "title": null, "orient": "right", "labelFontSize": 13, "labelColor": "#1A252F" }
+    },
+    "tooltip": [
+      { "field": "component", "title": "Component" },
+      { "field": "value", "title": "People", "format": "," },
+      { "field": "pct", "title": "Share (%)", "format": ".1f" }
+    ]
+  },
+  "config": { "background": "transparent", "view": { "stroke": "transparent" } }
+}

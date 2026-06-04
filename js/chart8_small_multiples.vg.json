@@ -1,0 +1,37 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 300,
+  "title": {
+    "text": "Each State Has a Different Visa Mix",
+    "subtitle": "Share (%) of each visa category within each state, 2024-25. Darker = higher share. Hover for details.",
+    "fontSize": 16, "subtitleFontSize": 12,
+    "subtitleColor": "#566573", "anchor": "start", "color": "#1A252F", "offset": 10
+  },
+  "data": { "url": "data/state_visa_heatmap.csv" },
+  "mark": { "type": "rect" },
+  "encoding": {
+    "x": {
+      "field": "state_abbrev", "type": "nominal",
+      "sort": ["NSW","VIC","QLD","SA","WA","TAS","NT","ACT"],
+      "axis": { "labelFontSize": 12, "labelFontWeight": "bold", "title": null, "grid": false, "labelColor": "#1A252F", "domainColor": "#D5D8DC", "tickColor": "#D5D8DC" }
+    },
+    "y": {
+      "field": "visa_category", "type": "nominal",
+      "sort": ["Student HE","Working Holiday","Skilled Temp","Skilled Permanent","Family","Humanitarian","Student VET","Other Permanent"],
+      "axis": { "labelFontSize": 11, "title": null, "grid": false, "labelColor": "#1A252F", "domainColor": "#D5D8DC" }
+    },
+    "color": {
+      "field": "proportion", "type": "quantitative",
+      "scale": { "scheme": "blues", "domain": [0, 45] },
+      "legend": { "title": "Share within state (%)", "labelFontSize": 11, "titleFontSize": 12, "orient": "right", "titleColor": "#1A252F", "labelColor": "#566573" }
+    },
+    "tooltip": [
+      { "field": "state",         "title": "State" },
+      { "field": "visa_category", "title": "Visa Category" },
+      { "field": "arrivals",      "title": "Arrivals",       "format": "," },
+      { "field": "proportion",    "title": "Share (%)",      "format": ".1f" }
+    ]
+  },
+  "config": { "background": "transparent", "view": { "stroke": "transparent" } }
+}

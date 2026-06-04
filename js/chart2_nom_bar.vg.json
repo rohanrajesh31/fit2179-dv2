@@ -1,0 +1,52 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 320,
+  "title": {
+    "text": "Net Overseas Migration: How Much Did Australia Really Gain?",
+    "subtitle": "Net Overseas Migration (arrivals minus departures), Australia, 2004-05 to 2024-25",
+    "fontSize": 16, "subtitleFontSize": 12,
+    "subtitleColor": "#566573", "anchor": "start", "color": "#1A252F", "offset": 10
+  },
+  "data": { "url": "data/nom_overview.csv" },
+  "transform": [
+    { "calculate": "datum.nom >= 0 ? 'Net Gain' : 'Net Loss'", "as": "direction" }
+  ],
+  "layer": [
+    {
+      "mark": { "type": "bar", "cornerRadiusTopLeft": 3, "cornerRadiusTopRight": 3 },
+      "encoding": {
+        "x": { "field": "year", "type": "ordinal", "axis": { "labelAngle": -40, "labelFontSize": 11, "title": null, "grid": false, "labelColor": "#566573", "domainColor": "#D5D8DC", "tickColor": "#D5D8DC" } },
+        "y": { "field": "nom", "type": "quantitative", "title": "Net Overseas Migration", "axis": { "format": "~s", "labelFontSize": 11, "grid": true, "gridColor": "#EAECEE", "titleFontSize": 12, "titlePadding": 10, "titleColor": "#566573", "labelColor": "#566573" } },
+        "color": {
+          "field": "direction", "type": "nominal",
+          "scale": { "domain": ["Net Gain","Net Loss"], "range": ["#2E86C1","#E74C3C"] },
+          "legend": { "title": null, "orient": "top-right", "labelFontSize": 12, "labelColor": "#1A252F" }
+        },
+        "tooltip": [
+          { "field": "year",       "title": "Year" },
+          { "field": "arrivals",   "title": "Total Arrivals",   "format": "," },
+          { "field": "departures", "title": "Total Departures", "format": "," },
+          { "field": "nom",        "title": "Net Overseas Migration", "format": "," }
+        ]
+      }
+    },
+    {
+      "mark": { "type": "rule", "color": "#566573", "strokeDash": [4,4], "strokeWidth": 1 },
+      "encoding": { "y": { "datum": 0 } }
+    },
+    {
+      "data": { "values": [
+        { "year": "2022-23", "nom": 538340, "label": "Peak NOM: 538,340" },
+        { "year": "2020-21", "nom": -84930,  "label": "Near-zero NOM" }
+      ]},
+      "mark": { "type": "text", "fontWeight": "bold", "fontSize": 11, "align": "center", "dy": -14, "color": "#1A252F" },
+      "encoding": {
+        "x": { "field": "year", "type": "ordinal" },
+        "y": { "field": "nom",  "type": "quantitative" },
+        "text": { "field": "label" }
+      }
+    }
+  ],
+  "config": { "background": "transparent", "view": { "stroke": "transparent" } }
+}

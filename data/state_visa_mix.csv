@@ -1,0 +1,65 @@
+state,state_code,visa_category,arrivals
+New South Wales,1,Family,8460
+New South Wales,1,Skilled Permanent,12560
+New South Wales,1,Humanitarian,4440
+New South Wales,1,Student HE,45620
+New South Wales,1,Student VET,2910
+New South Wales,1,Skilled Temp,14560
+New South Wales,1,Working Holiday,25240
+New South Wales,1,Other Permanent,3170
+Victoria,2,Family,8270
+Victoria,2,Skilled Permanent,9980
+Victoria,2,Humanitarian,5690
+Victoria,2,Student HE,41560
+Victoria,2,Student VET,2260
+Victoria,2,Skilled Temp,9890
+Victoria,2,Working Holiday,18410
+Victoria,2,Other Permanent,2780
+Queensland,3,Family,3100
+Queensland,3,Skilled Permanent,4820
+Queensland,3,Humanitarian,2230
+Queensland,3,Student HE,15000
+Queensland,3,Student VET,1940
+Queensland,3,Skilled Temp,9560
+Queensland,3,Working Holiday,17030
+Queensland,3,Other Permanent,1260
+South Australia,4,Family,1630
+South Australia,4,Skilled Permanent,4430
+South Australia,4,Humanitarian,1280
+South Australia,4,Student HE,7060
+South Australia,4,Student VET,470
+South Australia,4,Skilled Temp,1810
+South Australia,4,Working Holiday,2160
+South Australia,4,Other Permanent,320
+Western Australia,5,Family,2310
+Western Australia,5,Skilled Permanent,4980
+Western Australia,5,Humanitarian,690
+Western Australia,5,Student HE,12770
+Western Australia,5,Student VET,920
+Western Australia,5,Skilled Temp,8170
+Western Australia,5,Working Holiday,13930
+Western Australia,5,Other Permanent,830
+Tasmania,6,Family,140
+Tasmania,6,Skilled Permanent,960
+Tasmania,6,Humanitarian,250
+Tasmania,6,Student HE,490
+Tasmania,6,Student VET,50
+Tasmania,6,Skilled Temp,530
+Tasmania,6,Working Holiday,490
+Tasmania,6,Other Permanent,40
+Northern Territory,7,Family,100
+Northern Territory,7,Skilled Permanent,880
+Northern Territory,7,Humanitarian,120
+Northern Territory,7,Student HE,830
+Northern Territory,7,Student VET,50
+Northern Territory,7,Skilled Temp,750
+Northern Territory,7,Working Holiday,820
+Northern Territory,7,Other Permanent,30
+Australian Capital Territory,8,Family,380
+Australian Capital Territory,8,Skilled Permanent,1790
+Australian Capital Territory,8,Humanitarian,170
+Australian Capital Territory,8,Student HE,2940
+Australian Capital Territory,8,Student VET,90
+Australian Capital Territory,8,Skilled Temp,510
+Australian Capital Territory,8,Working Holiday,250
+Australian Capital Territory,8,Other Permanent,100

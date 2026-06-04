@@ -1,0 +1,91 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 340,
+  "title": {
+    "text": "Student Migration: Three Very Different Recovery Stories",
+    "subtitle": "Overseas student arrivals by education sub-type, Australia, 2004-05 to 2024-25",
+    "fontSize": 16,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#566573",
+    "anchor": "start",
+    "color": "#1A252F",
+    "offset": 10
+  },
+  "data": { "url": "data/student_types.csv" },
+  "transform": [
+    { "filter": "datum.student_type !== 'Student (All)'" }
+  ],
+  "params": [
+    {
+      "name": "stu_sel",
+      "select": { "type": "point", "fields": ["student_type"] },
+      "bind": "legend"
+    }
+  ],
+  "mark": {
+    "type": "line",
+    "strokeWidth": 2.5,
+    "interpolate": "monotone",
+    "point": { "filled": true, "size": 60 }
+  },
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "ordinal",
+      "axis": {
+        "labelAngle": -40,
+        "labelFontSize": 11,
+        "title": null,
+        "grid": false,
+        "labelColor": "#566573",
+        "domainColor": "#D5D8DC",
+        "tickColor": "#D5D8DC"
+      }
+    },
+    "y": {
+      "field": "arrivals",
+      "type": "quantitative",
+      "title": "Student Arrivals",
+      "axis": {
+        "format": "~s",
+        "labelFontSize": 11,
+        "grid": true,
+        "gridColor": "#EAECEE",
+        "titleFontSize": 12,
+        "titlePadding": 10,
+        "titleColor": "#566573",
+        "labelColor": "#566573"
+      }
+    },
+    "color": {
+      "field": "student_type",
+      "type": "nominal",
+      "scale": {
+        "domain": ["Higher Education", "VET", "Other"],
+        "range": ["#2E86C1", "#E67E22", "#28B463"]
+      },
+      "legend": {
+        "title": "Student Type",
+        "orient": "top-left",
+        "labelFontSize": 12,
+        "titleFontSize": 12,
+        "labelColor": "#1A252F",
+        "titleColor": "#1A252F"
+      }
+    },
+    "opacity": {
+      "condition": { "param": "stu_sel", "value": 1 },
+      "value": 0.1
+    },
+    "tooltip": [
+      { "field": "year",         "title": "Year" },
+      { "field": "student_type", "title": "Student Type" },
+      { "field": "arrivals",     "title": "Arrivals", "format": "," }
+    ]
+  },
+  "config": {
+    "background": "transparent",
+    "view": { "stroke": "transparent" }
+  }
+}

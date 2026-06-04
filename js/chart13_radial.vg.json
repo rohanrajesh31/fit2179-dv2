@@ -1,0 +1,64 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 340,
+  "title": {
+    "text": "Top 10 LGAs by Net Overseas Migration, 2024-25",
+    "subtitle": "Brisbane received more overseas migrants than any other LGA in Australia. Hover for details.",
+    "fontSize": 16, "subtitleFontSize": 12,
+    "subtitleColor": "#566573", "anchor": "start", "color": "#1A252F", "offset": 10
+  },
+  "data": { "url": "data/top10_lga.csv" },
+  "layer": [
+    {
+      "mark": { "type": "bar", "cornerRadiusTopRight": 4, "cornerRadiusBottomRight": 4 },
+      "encoding": {
+        "y": {
+          "field": "lga_name", "type": "nominal",
+          "sort": "-x",
+          "axis": {
+            "title": null, "labelFontSize": 13, "labelFontWeight": "bold",
+            "labelColor": "#1A252F", "grid": false,
+            "domainColor": "#D5D8DC", "tickColor": "#D5D8DC"
+          }
+        },
+        "x": {
+          "field": "net_overseas", "type": "quantitative",
+          "title": "Net Overseas Migration",
+          "axis": {
+            "format": "~s", "labelFontSize": 11, "grid": true,
+            "gridColor": "#EAECEE", "titleFontSize": 12,
+            "titlePadding": 10, "titleColor": "#566573", "labelColor": "#566573"
+          }
+        },
+        "color": {
+          "field": "state_short", "type": "nominal",
+          "scale": {
+            "domain": ["NSW","VIC","QLD","SA","WA","TAS","NT","ACT"],
+            "range": ["#1B4F72","#2E86C1","#28B463","#E67E22","#E74C3C","#8E44AD","#17A589","#D4AC0D"]
+          },
+          "legend": {
+            "title": "State", "orient": "bottom-right",
+            "labelFontSize": 12, "titleFontSize": 12,
+            "labelColor": "#1A252F", "titleColor": "#1A252F"
+          }
+        },
+        "tooltip": [
+          { "field": "lga_name",    "title": "LGA" },
+          { "field": "state",       "title": "State" },
+          { "field": "net_overseas","title": "Net Overseas Migration", "format": "," },
+          { "field": "os_arrivals", "title": "Total OS Arrivals",      "format": "," }
+        ]
+      }
+    },
+    {
+      "mark": { "type": "text", "align": "left", "dx": 6, "fontSize": 11, "color": "#566573" },
+      "encoding": {
+        "y": { "field": "lga_name", "type": "nominal", "sort": "-x" },
+        "x": { "field": "net_overseas", "type": "quantitative" },
+        "text": { "field": "net_overseas", "type": "quantitative", "format": ",.0f" }
+      }
+    }
+  ],
+  "config": { "background": "transparent", "view": { "stroke": "transparent" } }
+}
